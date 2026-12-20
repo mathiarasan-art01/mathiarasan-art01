@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="./hero-banner.svg" width="100%" alt="Animated PCB developer profile banner" />
+  <img src="./hero-banner.svg" width="100%" alt="Animated profile banner" />
 
   <br/><br/>
 
