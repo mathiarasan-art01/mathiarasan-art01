@@ -154,11 +154,16 @@
 
 ## ◈ CONTRIBUTION MATRIX
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=mathiarasan-art01&bg_color=020617&color=38BDF8&line=8B5CF6&point=FFFFFF&area=true&hide_border=true&custom_title=DEVELOPER%20ACTIVITY"
-       width="100%" alt="GitHub contribution activity graph" />
-</p>
 
+<h2 align="center">🕹️ MY CONTRIBUTION ARCADE</h2>
+
+<p align="center">
+  <img
+    src="./game.gif"
+    width="100%"
+    alt="Animated GitHub Contribution Brick Breaker"
+  />
+</p>
 ---
 
 ## ◈ ESTABLISH CONNECTION
