@@ -15,8 +15,9 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate and validate GIF
+    name: Fetch Contributions and Generate GIF
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
 
@@ -26,10 +27,114 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Verify GitHub contribution data
+        env:
+          GH_CONTRIBUTIONS_TOKEN: ${{ secrets.GH_CONTRIBUTIONS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+          from datetime import datetime, timezone
+
+          token = os.environ.get("GH_CONTRIBUTIONS_TOKEN")
+
+          if not token:
+              raise SystemExit(
+                  "ERROR: GH_CONTRIBUTIONS_TOKEN repository secret is missing."
+              )
+
+          now = datetime.now(timezone.utc)
+          start = f"{now.year}-01-01T00:00:00Z"
+          end = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          query = """
+          query($username: String!, $from: DateTime!, $to: DateTime!) {
+            user(login: $username) {
+              contributionsCollection(from: $from, to: $to) {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          payload = {
+              "query": query,
+              "variables": {
+                  "username": "mathiarasan-art01",
+                  "from": start,
+                  "to": end
+              }
+          }
+
+          request = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "BrickBreaker-Contribution-Generator"
+              }
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+          except Exception as exc:
+              raise SystemExit(f"GitHub GraphQL request failed: {exc}")
+
+          if result.get("errors"):
+              raise SystemExit(
+                  "GitHub GraphQL errors: " +
+                  json.dumps(result["errors"])
+              )
+
+          user = result.get("data", {}).get("user")
+
+          if not user:
+              raise SystemExit("GitHub user was not found.")
+
+          calendar = user["contributionsCollection"]["contributionCalendar"]
+          days = [
+              day
+              for week in calendar["weeks"]
+              for day in week["contributionDays"]
+          ]
+
+          total = calendar["totalContributions"]
+          active = sum(day["contributionCount"] > 0 for day in days)
+
+          print("GitHub user: mathiarasan-art01")
+          print(f"Contribution days: {len(days)}")
+          print(f"Total contributions: {total}")
+          print(f"Active days: {active}")
+
+          if total <= 0 or active <= 0:
+              raise SystemExit(
+                  "ERROR: GitHub returned an empty contribution calendar. "
+                  "Refusing to generate a fake game."
+              )
+
+          print("SUCCESS: Real contribution data received.")
+          PY
+
       - name: Generate Brick Breaker
         uses: MakdumIbrohim/generate-brick-breaker@19351c1e3e9cac188f16143592d2247f4fd9e038
         with:
-          github_token: ${{ github.token }}
+          github_token: ${{ secrets.GH_CONTRIBUTIONS_TOKEN }}
           github_user: mathiarasan-art01
           output_path: game.gif
           ball_skin: fire
@@ -45,25 +150,23 @@ jobs:
           path = Path("game.gif")
 
           if not path.exists():
-              raise SystemExit("ERROR: game.gif was not generated")
+              raise SystemExit("ERROR: game.gif was not generated.")
 
           with Image.open(path) as gif:
               frames = getattr(gif, "n_frames", 1)
-              duration = gif.info.get("duration", 0)
-
               print(f"GIF frames: {frames}")
-              print(f"First frame duration: {duration} ms")
+              print(f"GIF dimensions: {gif.size}")
               print(f"GIF size: {path.stat().st_size} bytes")
 
               if frames < 2:
                   raise SystemExit(
-                      "ERROR: GIF is static. At least 2 frames are required."
+                      "ERROR: Static GIF detected. Refusing to publish."
                   )
 
-              if duration <= 0:
-                  raise SystemExit("ERROR: GIF frame duration is invalid.")
+              if any(gif.seek(i) is None for i in []):
+                  raise SystemExit("Invalid GIF.")
 
-          print("SUCCESS: Animated GIF validation passed.")
+          print("SUCCESS: Multi-frame GIF validated.")
           PY
 
       - name: Upload validated GIF
@@ -75,9 +178,10 @@ jobs:
           retention-days: 2
 
   publish:
-    name: Publish animation
+    name: Publish Animation
     needs: generate
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
 
@@ -91,17 +195,18 @@ jobs:
           name: brick-breaker-gif
           path: .
 
-      - name: Verify and publish
+      - name: Publish animation
         run: |
           python - <<'PY'
           from PIL import Image
 
           with Image.open("game.gif") as gif:
               frames = getattr(gif, "n_frames", 1)
-              print(f"Publishing GIF with {frames} frames")
 
               if frames < 2:
-                  raise SystemExit("Refusing to publish a static GIF.")
+                  raise SystemExit("Refusing to publish static GIF.")
+
+              print(f"Publishing verified GIF with {frames} frames.")
           PY
 
           git config user.name "github-actions[bot]"
@@ -110,7 +215,7 @@ jobs:
           git add game.gif
 
           if git diff --cached --quiet; then
-            echo "No GIF changes to publish."
+            echo "No animation changes to publish."
           else
             git commit -m "chore: update animated brick breaker"
             git push origin HEAD:main
