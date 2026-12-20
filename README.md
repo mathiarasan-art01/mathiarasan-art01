@@ -166,12 +166,6 @@
   />
 </p>
 
-<p align="center">
-  🔥 FIRE BALL &nbsp; | &nbsp;
-  🎮 RETRO PADDLE &nbsp; | &nbsp;
-  🌆 SYNTHWAVE
-</p>
-
 ---
 
 ## ◈ ESTABLISH CONNECTION
