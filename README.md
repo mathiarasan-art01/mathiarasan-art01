@@ -1,14 +1,10 @@
 <div align="center">
 
   <img src="./hero-banner.svg" width="100%" alt="Animated profile banner" />
-
   <br/><br/>
-
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=850&lines=Building+AI+Products+%26+Agentic+Workflows;Full+Stack+Developer+%7C+Python+%7C+Java+%7C+FastAPI;Designing+Cyber+%26+Glassmorphism+Interfaces;Generative+AI+%7C+LLMs+%7C+Intelligent+Systems;Turning+Complex+Ideas+Into+Production+Code"
        alt="Animated developer introduction" />
-
-  <br/><br/>
-
+ <br/><br/>
   <a href="https://madhiyarasu-portfolio.vercel.app/">
     <img src="https://img.shields.io/badge/PORTFOLIO-0F172A?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Portfolio" />
   </a>
@@ -19,7 +15,6 @@
     <img src="https://img.shields.io/badge/LINKEDIN-0F172A?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" />
   </a>
   <img src="https://komarev.com/ghpvc/?username=mathiarasan-art01&label=PROFILE+VIEWS&color=0F172A&style=for-the-badge" alt="Profile views" />
-
 </div>
 
 ---
