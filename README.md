@@ -155,6 +155,7 @@
 ## ◈ CONTRIBUTION MATRIX
 
 
+
 <h2 align="center">🕹️ MY CONTRIBUTION ARCADE</h2>
 
 <p align="center">
@@ -164,6 +165,13 @@
     alt="Animated GitHub Contribution Brick Breaker"
   />
 </p>
+
+<p align="center">
+  🔥 FIRE BALL &nbsp; | &nbsp;
+  🎮 RETRO PADDLE &nbsp; | &nbsp;
+  🌆 SYNTHWAVE
+</p>
+
 ---
 
 ## ◈ ESTABLISH CONNECTION
