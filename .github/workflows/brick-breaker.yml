@@ -140,6 +140,9 @@ jobs:
           ball_skin: fire
           theme: synthwave
           paddle_skin: retro
+      
+      - name: Install GIF validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow
 
       - name: Validate GIF animation
         run: |
