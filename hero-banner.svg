@@ -145,7 +145,7 @@
         fill="url(#glassFill)" stroke="url(#glassBorder)" stroke-width="1.5"/>
   <line x1="78" y1="47" x2="1122" y2="47" stroke="#ffffff" stroke-width="1" opacity=".4"/>
 
-  <!-- Profile portrait: keep profile.jpg in the repository root. -->
+  <!-- Profile portrait: keep profile.jpeg in the repository root. -->
   <g>
     <circle class="ringSpin" cx="195" cy="210" r="102" fill="none"
             stroke="#38bdf8" stroke-width="2"
